@@ -34,3 +34,23 @@ Forked from [Harkin-13/terminal-blackjack](https://github.com/Harkin-13/terminal
 3. Input validation and testing: handle typos and bad bets without breaking the game, add
     pytest tests for scoring, deck and payouts.
 
+## What Was Implemented
+All 3 planned improvements were completed, each on its own branch and merged with a pull request:
+1. **Bug fixes and cleanup** (`fix/bugs-and-cleanup`): added 10s, only a 2-card 21 counts as blackjack, real shuffle/draw, Dealer inherits from Player, suit symbols, h/s shortcuts, `.gitignore`
+2. **Betting and stats** (`feature/betting`): $100 bankroll, bets, 3:2 blackjack payout, double down, stats saved to `stats.json`
+3. **Input validation and tests** (`feature/tests-and-validation`): bad bets (letters, $0, more than your bankroll) ask again instead of crashing, plus 12 pytest tests
+
+## Testing
+```bash
+pip install pytest
+python -m pytest
+```
+12 tests cover the deck (52 cards, no duplicates), Ace scoring, the dealer hit/stand rule, and payouts. I also tested by playing: wins, losses, pushes, doubling down, going broke, and restarting to check that stats save.
+
+## Known Limitations
+- No splitting or insurance
+- Deck reshuffles every hand
+- Delete `stats.json` to reset your stats
+
+## AI Use
+I used Claude (Anthropic) to help find bugs, plan the improvements, explain Git and Python concepts, and suggest code. I added the code myself, tested it, fixed issues, and wrote my own commits and pull requests.
